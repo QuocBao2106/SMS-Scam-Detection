@@ -1,0 +1,5 @@
+﻿scope,match_type,normalized_or_raw_text,distinct_labels,label_counts,total_occurrences,sample_raw_text
+full_dataset.csv,normalized_nfc_lower_ws,thiết bị [number] đã bị mở khóa. liên hệ với tài khoản account@ezviz.com nếu có bất kỳ thắc mắc.,"0, 1","{""0"": 1, ""1"": 1}",2,"Thiết bị [NUMBER] đã bị mở khóa. 
+Liên hệ với tài khoản account@ezviz.com nếu có bất kỳ thắc mắc."
+test.csv,normalized_nfc_lower_ws,thiết bị [number] đã bị mở khóa. liên hệ với tài khoản account@ezviz.com nếu có bất kỳ thắc mắc.,"0, 1","{""0"": 1, ""1"": 1}",2,"Thiết bị [NUMBER] đã bị mở khóa. 
+Liên hệ với tài khoản account@ezviz.com nếu có bất kỳ thắc mắc."

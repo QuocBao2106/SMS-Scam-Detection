@@ -1,0 +1,4 @@
+﻿dataset,file_size_bytes,num_rows,num_columns,columns,label_0_count,label_0_pct,label_1_count,label_1_pct,missing_message,blank_message,exact_extra_duplicates,norm_extra_duplicates,internal_label_conflicts_norm
+full_dataset.csv,777582,2991,4,"message_id, date, message, label",2193,73.32,798,26.68,0,0,361,393,1
+train.csv,602414,2394,2,"message, label",1754,73.27,640,26.73,0,0,303,333,0
+test.csv,119257,597,2,"message, label",439,73.53,158,26.47,0,0,31,32,1

@@ -1,0 +1,515 @@
+{
+  "cross_file_consistency": {
+    "full_dataset_rows": 2991,
+    "train_rows": 2394,
+    "test_rows": 597,
+    "train_plus_test_rows": 2991,
+    "matches_full_dataset_row_count": true,
+    "train_ratio_percent": 80.04,
+    "test_ratio_percent": 19.96
+  },
+  "datasets": {
+    "full_dataset.csv": {
+      "filename": "full_dataset.csv",
+      "file_size_bytes": 777582,
+      "file_size_kb": 759.36,
+      "sha256": "8a29d50a6335c8938b8beef0a3daf57d276e880244394da453bc656f5a4c7847",
+      "num_rows": 2991,
+      "num_columns": 4,
+      "columns": [
+        "message_id",
+        "date",
+        "message",
+        "label"
+      ],
+      "dtypes": {
+        "message_id": "str",
+        "date": "str",
+        "message": "str",
+        "label": "int64"
+      },
+      "label_distribution": {
+        "0": {
+          "count": 2193,
+          "percentage": 73.32
+        },
+        "1": {
+          "count": 798,
+          "percentage": 26.68
+        }
+      },
+      "unique_stripped_labels": [
+        "0",
+        "1"
+      ],
+      "missing_values_per_column": {
+        "message_id": 0,
+        "date": 15,
+        "message": 0,
+        "label": 0
+      },
+      "blank_whitespace_messages": 0,
+      "total_missing_or_blank_messages": 0,
+      "duplicates_exact": {
+        "extra_duplicate_rows": 361,
+        "unique_texts_with_duplicates": 178,
+        "total_rows_in_duplicate_groups": 539
+      },
+      "duplicates_normalized": {
+        "extra_duplicate_rows": 393,
+        "unique_texts_with_duplicates": 183,
+        "total_rows_in_duplicate_groups": 576
+      },
+      "conflicting_labels_internal": {
+        "exact_raw": {
+          "conflicting_unique_texts": 0,
+          "conflicting_total_rows": 0
+        },
+        "normalized": {
+          "conflicting_unique_texts": 1,
+          "conflicting_total_rows": 2
+        }
+      },
+      "length_statistics": {
+        "overall": {
+          "char_length": {
+            "count": 2991,
+            "min": 1.0,
+            "p25": 133.0,
+            "median": 186.0,
+            "mean": 210.81,
+            "p75": 284.0,
+            "p95": 399.0,
+            "p99": 497.5,
+            "max": 881.0,
+            "std": 105.77
+          },
+          "word_length": {
+            "count": 2991,
+            "min": 1.0,
+            "p25": 25.0,
+            "median": 34.0,
+            "mean": 39.53,
+            "p75": 53.0,
+            "p95": 77.0,
+            "p99": 100.0,
+            "max": 180.0,
+            "std": 21.77
+          }
+        },
+        "by_label": {
+          "0": {
+            "char_length": {
+              "count": 2193,
+              "min": 1.0,
+              "p25": 153.0,
+              "median": 229.0,
+              "mean": 234.98,
+              "p75": 307.0,
+              "p95": 411.0,
+              "p99": 509.0,
+              "max": 881.0,
+              "std": 107.96
+            },
+            "word_length": {
+              "count": 2193,
+              "min": 1.0,
+              "p25": 29.0,
+              "median": 42.0,
+              "mean": 44.72,
+              "p75": 60.0,
+              "p95": 82.0,
+              "p99": 100.16,
+              "max": 180.0,
+              "std": 21.53
+            }
+          },
+          "1": {
+            "char_length": {
+              "count": 798,
+              "min": 26.0,
+              "p25": 108.0,
+              "median": 138.5,
+              "mean": 144.37,
+              "p75": 173.0,
+              "p95": 261.6,
+              "p99": 369.08,
+              "max": 569.0,
+              "std": 62.39
+            },
+            "word_length": {
+              "count": 798,
+              "min": 1.0,
+              "p25": 21.0,
+              "median": 27.0,
+              "mean": 25.27,
+              "p75": 31.0,
+              "p95": 50.0,
+              "p99": 74.12,
+              "max": 117.0,
+              "std": 15.01
+            }
+          }
+        }
+      },
+      "placeholder_tags": {
+        "messages_containing_bracket_tags": 2509,
+        "top_tags": {
+          "[MONEY]": 3210,
+          "[NUMBER]": 2618,
+          "[TIME]": 1020,
+          "[DATE]": 596,
+          "[TB]": 433,
+          "[POINT]": 221,
+          "[QC]": 185,
+          "[NAME]": 141,
+          "[PUBG]": 3,
+          "[EVNSPC_CSKH]": 1,
+          "[SHEIN]": 1,
+          "[CSKH]": 1,
+          "[VANI]": 1,
+          "[KHAOSAT]": 1,
+          "[XPZUTKY9B2D0]": 1,
+          "[BIDV]": 1,
+          "[URL]": 1,
+          "[LAZADA]": 1,
+          "[GHTK]": 1,
+          "[M0M0]": 1
+        }
+      }
+    },
+    "train.csv": {
+      "filename": "train.csv",
+      "file_size_bytes": 602414,
+      "file_size_kb": 588.29,
+      "sha256": "bf5c34567685fcb9d73e5087289fbc64a196d39fd63d43d027bb68737786da32",
+      "num_rows": 2394,
+      "num_columns": 2,
+      "columns": [
+        "message",
+        "label"
+      ],
+      "dtypes": {
+        "message": "str",
+        "label": "int64"
+      },
+      "label_distribution": {
+        "0": {
+          "count": 1754,
+          "percentage": 73.27
+        },
+        "1": {
+          "count": 640,
+          "percentage": 26.73
+        }
+      },
+      "unique_stripped_labels": [
+        "0",
+        "1"
+      ],
+      "missing_values_per_column": {
+        "message": 0,
+        "label": 0
+      },
+      "blank_whitespace_messages": 0,
+      "total_missing_or_blank_messages": 0,
+      "duplicates_exact": {
+        "extra_duplicate_rows": 303,
+        "unique_texts_with_duplicates": 158,
+        "total_rows_in_duplicate_groups": 461
+      },
+      "duplicates_normalized": {
+        "extra_duplicate_rows": 333,
+        "unique_texts_with_duplicates": 162,
+        "total_rows_in_duplicate_groups": 495
+      },
+      "conflicting_labels_internal": {
+        "exact_raw": {
+          "conflicting_unique_texts": 0,
+          "conflicting_total_rows": 0
+        },
+        "normalized": {
+          "conflicting_unique_texts": 0,
+          "conflicting_total_rows": 0
+        }
+      },
+      "length_statistics": {
+        "overall": {
+          "char_length": {
+            "count": 2394,
+            "min": 1.0,
+            "p25": 137.0,
+            "median": 198.5,
+            "mean": 218.73,
+            "p75": 294.0,
+            "p95": 405.35,
+            "p99": 497.35,
+            "max": 881.0,
+            "std": 107.96
+          },
+          "word_length": {
+            "count": 2394,
+            "min": 1.0,
+            "p25": 25.0,
+            "median": 36.0,
+            "mean": 40.84,
+            "p75": 56.0,
+            "p95": 79.0,
+            "p99": 100.0,
+            "max": 180.0,
+            "std": 22.35
+          }
+        },
+        "by_label": {
+          "0": {
+            "char_length": {
+              "count": 1754,
+              "min": 1.0,
+              "p25": 156.25,
+              "median": 243.0,
+              "mean": 245.69,
+              "p75": 319.0,
+              "p95": 424.35,
+              "p99": 510.94,
+              "max": 881.0,
+              "std": 109.48
+            },
+            "word_length": {
+              "count": 1754,
+              "min": 1.0,
+              "p25": 30.0,
+              "median": 45.0,
+              "mean": 46.73,
+              "p75": 60.0,
+              "p95": 84.0,
+              "p99": 105.35,
+              "max": 180.0,
+              "std": 21.87
+            }
+          },
+          "1": {
+            "char_length": {
+              "count": 640,
+              "min": 26.0,
+              "p25": 110.75,
+              "median": 145.0,
+              "mean": 144.84,
+              "p75": 176.0,
+              "p95": 207.1,
+              "p99": 323.0,
+              "max": 569.0,
+              "std": 57.46
+            },
+            "word_length": {
+              "count": 640,
+              "min": 1.0,
+              "p25": 21.0,
+              "median": 28.0,
+              "mean": 24.72,
+              "p75": 31.0,
+              "p95": 38.05,
+              "p99": 67.61,
+              "max": 117.0,
+              "std": 14.23
+            }
+          }
+        }
+      },
+      "placeholder_tags": {
+        "messages_containing_bracket_tags": 1999,
+        "top_tags": {
+          "[MONEY]": 2579,
+          "[NUMBER]": 1770,
+          "[TIME]": 918,
+          "[DATE]": 550,
+          "[TB]": 421,
+          "[POINT]": 215,
+          "[QC]": 178,
+          "[NAME]": 120,
+          "[PUBG]": 2,
+          "[EVNSPC_CSKH]": 1,
+          "[SHEIN]": 1,
+          "[XPZUTKY9B2D0]": 1,
+          "[BIDV]": 1,
+          "[URL]": 1,
+          "[LAZADA]": 1,
+          "[GHTK]": 1,
+          "[M0M0]": 1,
+          "[B0_C0NG_AN]": 1,
+          "[B]": 1,
+          "[VAY_NHANH_24H]": 1
+        }
+      }
+    },
+    "test.csv": {
+      "filename": "test.csv",
+      "file_size_bytes": 119257,
+      "file_size_kb": 116.46,
+      "sha256": "166c27e44e90c6648df07c1bf03b7106a909d62d2b5122a727405a3ba8c68391",
+      "num_rows": 597,
+      "num_columns": 2,
+      "columns": [
+        "message",
+        "label"
+      ],
+      "dtypes": {
+        "message": "str",
+        "label": "int64"
+      },
+      "label_distribution": {
+        "0": {
+          "count": 439,
+          "percentage": 73.53
+        },
+        "1": {
+          "count": 158,
+          "percentage": 26.47
+        }
+      },
+      "unique_stripped_labels": [
+        "0",
+        "1"
+      ],
+      "missing_values_per_column": {
+        "message": 0,
+        "label": 0
+      },
+      "blank_whitespace_messages": 0,
+      "total_missing_or_blank_messages": 0,
+      "duplicates_exact": {
+        "extra_duplicate_rows": 31,
+        "unique_texts_with_duplicates": 16,
+        "total_rows_in_duplicate_groups": 47
+      },
+      "duplicates_normalized": {
+        "extra_duplicate_rows": 32,
+        "unique_texts_with_duplicates": 17,
+        "total_rows_in_duplicate_groups": 49
+      },
+      "conflicting_labels_internal": {
+        "exact_raw": {
+          "conflicting_unique_texts": 0,
+          "conflicting_total_rows": 0
+        },
+        "normalized": {
+          "conflicting_unique_texts": 1,
+          "conflicting_total_rows": 2
+        }
+      },
+      "length_statistics": {
+        "overall": {
+          "char_length": {
+            "count": 597,
+            "min": 19.0,
+            "p25": 124.0,
+            "median": 161.0,
+            "mean": 179.03,
+            "p75": 223.0,
+            "p95": 327.2,
+            "p99": 493.48,
+            "max": 851.0,
+            "std": 89.85
+          },
+          "word_length": {
+            "count": 597,
+            "min": 2.0,
+            "p25": 24.0,
+            "median": 30.0,
+            "mean": 34.27,
+            "p75": 42.0,
+            "p95": 69.0,
+            "p99": 94.2,
+            "max": 179.0,
+            "std": 18.37
+          }
+        },
+        "by_label": {
+          "0": {
+            "char_length": {
+              "count": 439,
+              "min": 19.0,
+              "p25": 144.0,
+              "median": 173.0,
+              "mean": 192.19,
+              "p75": 240.0,
+              "p95": 329.4,
+              "p99": 469.82,
+              "max": 851.0,
+              "std": 89.79
+            },
+            "word_length": {
+              "count": 439,
+              "min": 3.0,
+              "p25": 27.0,
+              "median": 32.0,
+              "mean": 36.7,
+              "p75": 46.0,
+              "p95": 69.0,
+              "p99": 91.34,
+              "max": 179.0,
+              "std": 18.01
+            }
+          },
+          "1": {
+            "char_length": {
+              "count": 158,
+              "min": 47.0,
+              "p25": 106.0,
+              "median": 125.0,
+              "mean": 142.46,
+              "p75": 143.0,
+              "p95": 321.15,
+              "p99": 489.61,
+              "max": 561.0,
+              "std": 79.5
+            },
+            "word_length": {
+              "count": 158,
+              "min": 2.0,
+              "p25": 22.0,
+              "median": 24.0,
+              "mean": 27.5,
+              "p75": 29.0,
+              "p95": 66.6,
+              "p99": 103.15,
+              "max": 114.0,
+              "std": 17.71
+            }
+          }
+        }
+      },
+      "placeholder_tags": {
+        "messages_containing_bracket_tags": 510,
+        "top_tags": {
+          "[NUMBER]": 848,
+          "[MONEY]": 631,
+          "[TIME]": 102,
+          "[DATE]": 46,
+          "[NAME]": 21,
+          "[TB]": 12,
+          "[QC]": 7,
+          "[POINT]": 6,
+          "[CSKH]": 1,
+          "[VANI]": 1,
+          "[PUBG]": 1,
+          "[KHAOSAT]": 1
+        }
+      }
+    }
+  },
+  "train_test_overlap": {
+    "exact_raw": {
+      "unique_overlapping_texts": 27,
+      "train_rows_affected": 51,
+      "test_rows_affected": 47,
+      "test_overlap_percentage": 7.87
+    },
+    "normalized_nfc_lower_ws": {
+      "unique_overlapping_texts": 28,
+      "train_rows_affected": 53,
+      "test_rows_affected": 48,
+      "test_overlap_percentage": 8.04,
+      "cross_split_label_conflicts": 0
+    }
+  }
+}

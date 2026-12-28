@@ -1,0 +1,7 @@
+﻿experiment_id,experiment_label,vectorizer,classifier,selected_by_cv,score_type,vocab_size,train_samples,test_samples,accuracy,precision_1,recall_1,f1_1,macro_f1,weighted_f1,pr_auc,roc_auc,tn,fp,fn,tp
+char_tfidf__linear_svc,"Char_wb TF-IDF (3,5) + LinearSVC",char_tfidf,linear_svc,True,decision_score,20771,2061,536,0.934701,0.80315,0.910714,0.853556,0.90577,0.936163,0.932625,0.977236,399,25,10,102
+word_tfidf__linear_svc,"Word TF-IDF (1,2) + LinearSVC",word_tfidf,linear_svc,False,decision_score,10542,2061,536,0.923507,0.762963,0.919643,0.834008,0.892156,0.926003,0.933118,0.977805,392,32,9,103
+char_tfidf__logistic_regression,"Char_wb TF-IDF (3,5) + LogisticRegression",char_tfidf,logistic_regression,False,probability,20771,2061,536,0.914179,0.761905,0.857143,0.806723,0.875783,0.915983,0.898859,0.966244,394,30,16,96
+word_tfidf__logistic_regression,"Word TF-IDF (1,2) + LogisticRegression",word_tfidf,logistic_regression,False,probability,10542,2061,536,0.912313,0.803738,0.767857,0.785388,0.865144,0.911569,0.913593,0.972267,403,21,26,86
+word_tfidf__multinomial_nb,"Word TF-IDF (1,2) + MultinomialNB",word_tfidf,multinomial_nb,False,probability,10542,2061,536,0.899254,0.795918,0.696429,0.742857,0.840106,0.896714,0.85464,0.948934,404,20,34,78
+char_tfidf__multinomial_nb,"Char_wb TF-IDF (3,5) + MultinomialNB",char_tfidf,multinomial_nb,False,probability,20771,2061,536,0.867537,0.759494,0.535714,0.628272,0.773841,0.858575,0.789044,0.920001,405,19,52,60

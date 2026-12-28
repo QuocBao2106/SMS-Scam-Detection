@@ -1,0 +1,6 @@
+﻿split,reason_code,reason_label,rows_removed
+train_dedup,conflicting_labels,Mâu thuẫn nhãn,0
+train_dedup,internal_duplicates,Trùng lặp nội bộ,333
+test_unseen,conflicting_labels,Mâu thuẫn nhãn,2
+test_unseen,internal_duplicates,Trùng lặp nội bộ,31
+test_unseen,train_test_overlap,Trùng với tập Train,28

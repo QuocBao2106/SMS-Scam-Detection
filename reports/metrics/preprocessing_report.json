@@ -1,0 +1,109 @@
+{
+  "datasets": {
+    "train_raw": {
+      "total_rows": 2394,
+      "label_0_count": 1754,
+      "label_0_pct": 73.27,
+      "label_1_count": 640,
+      "label_1_pct": 26.73
+    },
+    "train_official": {
+      "total_rows": 2394,
+      "label_0_count": 1754,
+      "label_0_pct": 73.27,
+      "label_1_count": 640,
+      "label_1_pct": 26.73
+    },
+    "train_dedup": {
+      "total_rows": 2061,
+      "label_0_count": 1463,
+      "label_0_pct": 70.98,
+      "label_1_count": 598,
+      "label_1_pct": 29.02
+    },
+    "test_raw": {
+      "total_rows": 597,
+      "label_0_count": 439,
+      "label_0_pct": 73.53,
+      "label_1_count": 158,
+      "label_1_pct": 26.47
+    },
+    "test_official": {
+      "total_rows": 597,
+      "label_0_count": 439,
+      "label_0_pct": 73.53,
+      "label_1_count": 158,
+      "label_1_pct": 26.47
+    },
+    "test_unseen": {
+      "total_rows": 536,
+      "label_0_count": 424,
+      "label_0_pct": 79.1,
+      "label_1_count": 112,
+      "label_1_pct": 20.9
+    }
+  },
+  "conflicting_label_groups": {
+    "train_internal_groups": 0,
+    "test_internal_groups": 1,
+    "cross_split_groups": 0,
+    "total_unique_conflicting_groups": 1,
+    "conflicting_normalized_texts": [
+      "thiết bị [number] đã bị mở khóa. liên hệ với tài khoản account@ezviz.com nếu có bất kỳ thắc mắc."
+    ]
+  },
+  "deduplication_and_filtering": {
+    "train_dedup": {
+      "initial_rows": 2394,
+      "removed_conflicting_rows": 0,
+      "removed_duplicate_rows": 333,
+      "total_removed_rows": 333,
+      "final_rows": 2061
+    },
+    "test_unseen": {
+      "initial_rows": 597,
+      "removed_conflicting_rows": 2,
+      "removed_internal_duplicate_rows": 31,
+      "removed_overlap_with_train_rows": 28,
+      "total_removed_rows": 61,
+      "final_rows": 536
+    }
+  },
+  "entity_replacements_official": {
+    "train_official": {
+      "[URL]": 1387,
+      "[MONEY]": 7,
+      "[DATE]": 97,
+      "[TIME]": 29,
+      "[NUMBER]": 215
+    },
+    "test_official": {
+      "[URL]": 187,
+      "[MONEY]": 2,
+      "[DATE]": 10,
+      "[TIME]": 1,
+      "[NUMBER]": 26
+    },
+    "combined": {
+      "[URL]": 1574,
+      "[MONEY]": 9,
+      "[DATE]": 107,
+      "[TIME]": 30,
+      "[NUMBER]": 241
+    }
+  },
+  "verification": {
+    "train_dedup_vs_test_unseen_overlap_count": 0,
+    "empty_message_clean_counts": {
+      "train_official.csv": 0,
+      "test_official.csv": 0,
+      "train_dedup.csv": 0,
+      "test_unseen.csv": 0
+    },
+    "raw_files_unchanged_sha256": {
+      "full_dataset.csv": "8a29d50a6335c8938b8beef0a3daf57d276e880244394da453bc656f5a4c7847",
+      "train.csv": "bf5c34567685fcb9d73e5087289fbc64a196d39fd63d43d027bb68737786da32",
+      "test.csv": "166c27e44e90c6648df07c1bf03b7106a909d62d2b5122a727405a3ba8c68391"
+    }
+  }
+}

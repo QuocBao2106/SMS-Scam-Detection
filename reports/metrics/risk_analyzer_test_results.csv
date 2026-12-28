@@ -1,0 +1,19 @@
+﻿case_id,expected_triggered,expected_group,actual_risk_level,triggered_groups,passed,message
+RA_A1_pos,True,transfer_for_reward,high,transfer_for_reward,True,Chuyển thêm 5.000.000 VND để nhận quà sắp gửi tới.
+RA_A2_pos_no_accent,True,transfer_for_reward,high,transfer_for_reward,True,Nop phi 500.000d de nhan thuong xe may SH.
+RA_A3_pos_variant,True,transfer_for_reward,high,transfer_for_reward,True,Thanh toan phi 200k de kich hoat phan qua trung thuong.
+RA_B1_pos,True,secret_info_request,high,secret_info_request,True,Vui lòng gửi mã OTP qua Zalo 0912345678 cho nhân viên để hủy giao dịch ngay.
+RA_B2_pos_no_accent,True,secret_info_request,high,secret_info_request,True,De nghi doc ma OTP ngay cho nhan vien ngan hang de xac minh.
+RA_C1_pos_high,True,url_with_action_combo,high,url_with_action_combo,True,"Tài khoản của bạn bị khóa tạm thời, truy cập https://vcb-xacthuc.vip để đăng nhập xác minh."
+RA_C2_pos_high_prize,True,url_with_action_combo,high,url_with_action_combo,True,"Chuc mung ban trung giai dac biet, truy cap http://nhanqua-tri-an.vip de nhan thuong."
+RA_C3_pos_medium,True,url_with_action_combo,medium,url_with_action_combo,True,Khach hang vui long truy cap ngay https://kiemtra-nhanh.top de xem thong bao.
+RA_D1_pos,True,threat_with_payment,high,threat_with_payment,True,"Phòng pháp lý cảnh báo hồ sơ nợ xấu sẽ khởi tố, đề nghị thanh toán gấp trong hôm nay qua STK 0123456789."
+RA_D2_pos_no_accent,True,threat_with_payment,high,threat_with_payment,True,"Khoan vay qua han, chung toi se thong bao toan bo danh ba neu khong chuyen tien hom nay."
+RA_N1_neg_transfer_ok,False,,none,none,True,Chuyển khoản thành công 2.000.000 VND lúc 14:30.
+RA_N2_neg_no_share_otp,False,,none,none,True,Quý khách không chia sẻ OTP cho bất kỳ ai.
+RA_N3_neg_bank_advisory,False,,none,none,True,"Ngân hàng khuyến cáo không cung cấp mật khẩu, mã OTP qua điện thoại hoặc đường dẫn lạ."
+RA_N4_neg_police_advisory,False,,none,none,True,(TB) Công an TP.HCM khuyến cáo: Cảnh sát giao thông không gọi điện thoại để yêu cầu chuyển tiền nộp phạt qua link https://dichvucong.gov.vn.
+RA_N5_neg_telecom_url,False,,none,none,True,[TB] Viettel tang 20% gia tri the nap ngay 20/11. Nap online tai https://viettel.vn/pay/tt. LH 198.
+RA_N6_neg_data_package,False,,none,none,True,"Đăng ký gói cước ST30K thành công, 30.000đ/7 ngày có 7GB."
+RA_N7_neg_payment_ok,False,,none,none,True,Thanh toán thành công hóa đơn Internet 220.000đ.
+RA_N8_neg_otp_header,False,,none,none,True,"Ma OTP xac thuc GD la 482910, hieu luc 3 phut."
