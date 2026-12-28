@@ -775,11 +775,11 @@ def _render_lower_details(result: Dict[str, Any]) -> None:
         score_val = float(result["score"])
         st.markdown(f"**Decision Score:** `{score_val:+.4f}`")
         st.caption(
-            "Giải thích ý nghĩa Decision Score: Đây là chỉ báo hình học (khoảng cách có dấu tới siêu phẳng phân loại "
-            "của LinearSVC: giá trị ≥ 0 tương ứng nhóm Có dấu hiệu đáng ngờ, < 0 tương ứng nhóm Chưa phát hiện dấu hiệu "
-            "đáng ngờ), không phải phần trăm xác suất. Các ngưỡng < 0.30, 0.30–0.80 và ≥ 0.80 "
-            "chỉ là phân nhóm tham khảo theo thực nghiệm trên bộ Unseen Test và không bảo đảm tỷ lệ chính xác tương ứng "
-            "đối với các tin nhắn mới."
+            "LinearSVC.decision_function() trả về điểm quyết định có dấu. Dấu của điểm xác định phía phân loại: "
+            "giá trị ≥ 0 tương ứng nhóm Có dấu hiệu đáng ngờ, < 0 tương ứng nhóm Chưa phát hiện dấu hiệu đáng ngờ. "
+            "Độ lớn tuyệt đối của điểm được dùng để chia thành các nhóm tham khảo theo thang điểm của mô hình; "
+            "đây không phải xác suất và cũng không phải khoảng cách hình học đã chuẩn hóa. Các ngưỡng < 0.30, "
+            "0.30–0.80 và ≥ 0.80 được quan sát trên Unseen Test, không bảo đảm tỷ lệ chính xác tương ứng cho SMS mới."
         )
         if result.get("risk_analysis", {}).get("disclaimer"):
             st.caption(f"Giới hạn bộ quy tắc ngữ cảnh: {result['risk_analysis']['disclaimer']}")
