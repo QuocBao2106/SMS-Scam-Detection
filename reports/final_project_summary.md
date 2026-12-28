@@ -22,7 +22,7 @@ Trọng tâm của nghiên cứu là:
 ## 2. Bộ dữ liệu sử dụng
 
 - **Nguồn dữ liệu:** [`trannguyenthaituan/vietnamese_sms_dataset`](https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset)
-- **Nhóm tác giả:** Tran, Nguyen Thai Tuan; Le, Hoang Khang; Nguyen, Minh Tai; Nguyen, Van Thang; Mai, Hoang Dinh (*Vietnamese SMS Dataset with Quality Assurance*, IEEE Access, 2026).
+- **Nhóm tác giả:** Tran, Nguyen Thai Tuan; Le, Hoang Khang; Nguyen, Minh Tai; Nguyen, Van Thang; Mai, Hoang Dinh. Theo mục *Citation* trên Dataset Card, nhóm tác giả đề nghị trích dẫn bài báo đồng hành *Vietnamese SMS Dataset with Quality Assurance* trên IEEE Access (2026); thông tin này được ghi nhận theo trích dẫn do nhà phát hành bộ dữ liệu cung cấp.
 - **Giấy phép sử dụng:** **CC BY 4.0**.
 - **Ba tệp dữ liệu gốc lưu bất biến tại `data/raw/`:**
 
@@ -160,7 +160,7 @@ Nhận xét quan trọng: Khi loại bỏ `48` dòng Test trùng với Train (ph
 
 - **Cấu hình được chọn:** `Char_wb TF-IDF (3,5) + LinearSVC` lưu tại `models/best_model.joblib`, huấn luyện trên `train_dedup.csv` (`2,061` mẫu, `20,771` đặc trưng).
 - **Lý do lựa chọn:** Đạt điểm cao nhất trên Unseen CV ở cả `F1 (1) = 0.9460` và `Macro F1 = 0.9619` (và giữ vị trí số 1 trên cả hai tập Test). N-gram ký tự `(3, 5)` bắt tốt cấu trúc hình thái tiếng Việt có dấu lẫn không dấu và biến thể lách từ khóa mà không cần bộ tách từ phức tạp.
-- **Đặc điểm `decision_function` trên Unseen Test:** Giá trị nằm trong khoảng `[-2.136, +1.405]`. Phân tích thực nghiệm cho thấy tỷ lệ dự đoán sai đạt `35.0%` ở vùng gần biên (`|score| < 0.30`, `n=60`), `6.6%` ở vùng vừa (`0.30 ≤ |score| < 0.80`, `n=151`), và `1.2%` ở vùng xa biên (`|score| ≥ 0.80`, `n=325`). Các ngưỡng này được dùng làm chỉ báo hình học tham khảo trên ứng dụng **SMS Guard** (không quy đổi thành phần trăm xác suất).
+- **Đặc điểm `decision_function` trên Unseen Test:** Giá trị điểm quyết định có dấu nằm trong khoảng `[-2.136, +1.405]`. Phân tích thực nghiệm cho thấy tỷ lệ dự đoán sai đạt `35.0%` ở nhóm điểm có độ lớn nhỏ (`|score| < 0.30`, `n=60`), `6.6%` ở nhóm vừa (`0.30 ≤ |score| < 0.80`, `n=151`), và `1.2%` ở nhóm điểm có độ lớn lớn (`|score| ≥ 0.80`, `n=325`). Các nhóm này là cách diễn giải tham khảo theo thang điểm của mô hình trên Unseen Test, không phải xác suất hoặc khoảng cách hình học đã chuẩn hóa và không bảo đảm tỷ lệ chính xác tương ứng cho SMS mới.
 
 ---
 
@@ -174,13 +174,13 @@ Từ [preprocessing_error_analysis.csv](metrics/preprocessing_error_analysis.csv
 2. **False Positive (`25` mẫu — nhãn gốc `0` bị dự đoán thành `1`):**
    - **Nhiễu nhãn trong dữ liệu gốc:** Một số mẫu được gán nhãn `0` trong tập dữ liệu gốc nhưng nội dung mang dấu hiệu đáng ngờ/giả mạo rõ rệt (ví dụ `vletcombank.com`, `techcombank.shop/com.vn`, quảng cáo casino `pkwin`, `fg68888.com`).
    - **Tin hợp lệ chứa link hoặc từ khóa nhạy cảm:** Thông báo khuyến cáo phòng chống lừa đảo của Công an TP.HCM (nhắc tới *"lừa đảo"*, *"chuyển tiền"*, *"link"*), tin tải app (`Tiki`, `Ahamove`, `VinID`, `Cốc Cốc`, `Telegram`), theo dõi đơn hàng (`Be`) và vài tin giao hàng ngắn.
-   - **Trường hợp biên tiền xử lý URL:** Một số ít tin có dấu xuống dòng ngay sau `https://` (ví dụ `https:// \ntechcombank.shop/com.vn`), khiến sau bước gom khoảng trắng còn sót tiền tố `https:// ` trước `[URL]`.
+   - **Trường hợp biên tiền xử lý URL (vẫn còn ở v2):** Một số ít tin có dấu xuống dòng hoặc khoảng trắng ngay sau `https://` (ví dụ `https:// \ntechcombank.shop/com.vn`), khiến sau bước gom khoảng trắng còn sót tiền tố `https:// ` trước `[URL]`. Đã đối chiếu với regex trong `src/preprocessing.py`; giới hạn này chưa được khắc phục.
 
 ---
 
 ## 11. Ưu điểm, Hạn chế và Hướng phát triển
 
-- **Ưu điểm:** Nhẹ, tốc độ huấn luyện và suy luận cực nhanh trên CPU; Pipeline khép kín chống rò rỉ dữ liệu; đánh giá tách bạch giữa Official Benchmark và Unseen Test; giao diện **SMS Guard** tối giản, trực quan, bảo vệ tuyệt đối quyền riêng tư người dùng.
+- **Ưu điểm:** Nhẹ, tốc độ huấn luyện và suy luận cực nhanh trên CPU; Pipeline khép kín chống rò rỉ dữ liệu; đánh giá tách bạch giữa Official Benchmark và Unseen Test; giao diện **SMS Guard** trực quan, được thiết kế xử lý cục bộ và không gửi nội dung SMS tới dịch vụ bên ngoài trong quy trình kiểm tra đã rà soát.
 - **Hạn chế:** Khó phân biệt tuyệt đối các tin hợp lệ có chứa link rút gọn thương mại với tin lừa đảo nếu chỉ dựa vào nội dung văn bản ngắn; nhạy với văn phong hành chính giả mạo không dấu hoặc ký tự thay thế khác bảng mã (homoglyph).
 - **Hướng phát triển tương lai:** Bổ sung danh sách kiểm tra tên miền chính thức của ngân hàng/nhà mạng Việt Nam (theo danh mục tĩnh cục bộ, không gọi mạng), chuẩn hóa các ký tự homoglyph phổ biến (như Hy Lạp/Cyrillic giống chữ Latin), xử lý dấu xuống dòng ngay sau `https://`, và tiếp tục mở rộng dữ liệu SMS hợp lệ đa dạng hơn từ các ngân hàng/ứng dụng giao hàng.
 
