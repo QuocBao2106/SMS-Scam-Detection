@@ -52,7 +52,7 @@ Tại Việt Nam, người dùng điện thoại di động thường xuyên nh�
 ## 4. Nguồn dữ liệu, nhóm tác giả và giấy phép sử dụng
 
 - **Nguồn dữ liệu chính thức:** [`trannguyenthaituan/vietnamese_sms_dataset`](https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset) trên Hugging Face.
-- **Nhóm tác giả:** Tran, Nguyen Thai Tuan; Le, Hoang Khang; Nguyen, Minh Tai; Nguyen, Van Thang; Mai, Hoang Dinh (*Vietnamese SMS Dataset with Quality Assurance*, IEEE Access, 2026).
+- **Nhóm tác giả:** Tran, Nguyen Thai Tuan; Le, Hoang Khang; Nguyen, Minh Tai; Nguyen, Van Thang; Mai, Hoang Dinh. Theo mục *Citation* trên Dataset Card, nhóm tác giả đề nghị trích dẫn bài báo đồng hành *Vietnamese SMS Dataset with Quality Assurance* trên IEEE Access (2026). Thông tin này được ghi nhận theo trích dẫn do nhà phát hành bộ dữ liệu cung cấp.
 - **Giấy phép sử dụng dữ liệu:** **CC BY 4.0** (Creative Commons Attribution 4.0 International — cho phép chia sẻ và tái sử dụng cho mục đích nghiên cứu/giáo dục khi ghi nhận đúng nguồn tác giả).
 - **Quy mô tệp dữ liệu gốc trong `data/raw/` (giữ nguyên bản, không chỉnh sửa):**
   - `full_dataset.csv`: `2.991` mẫu (`2.193` nhãn `0` — `73,32%`; `798` nhãn `1` — `26,68%`).
@@ -75,7 +75,7 @@ SMS-Scam-Detection/
 │   └── processed/                # train_official, test_official, train_dedup, test_unseen
 ├── models/
 │   ├── best_model.joblib         # Pipeline baseline tốt nhất (Unseen Test winner)
-│   ├── best_model_official.joblib# Pipeline tốt nhất theo Official Benchmark
+│   ├── best_model_official.joblib  # Pipeline tốt nhất theo Official Benchmark
 │   └── metadata.json             # Toàn bộ siêu tham số, phiên bản và kết quả đánh giá
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb # Khám phá dữ liệu & kiểm định chất lượng (Giai đoạn 2)
@@ -97,7 +97,7 @@ SMS-Scam-Detection/
 │   └── predictor.py              # Nạp Pipeline Joblib, kết hợp Risk Analyzer & tổng hợp 3 trạng thái
 ├── tests/
 │   ├── test_preprocessing.py     # Kiểm thử đơn vị tiền xử lý và Regex
-│   ├── test_processed_datasets.py# Kiểm thử tính toàn vẹn 4 tệp dữ liệu đã xử lý
+│   ├── test_processed_datasets.py  # Kiểm thử tính toàn vẹn 4 tệp dữ liệu đã xử lý
 │   ├── test_training_and_predictor.py # Kiểm thử Joblib, CV không rò rỉ và tính tái lập
 │   ├── test_risk_analyzer.py     # Kiểm thử Risk Analyzer và tin nhắn hỗn hợp (v2)
 │   └── test_app_helpers.py       # Kiểm thử thực thể, ngưỡng biên, quyền riêng tư & AppTest v2
@@ -220,8 +220,9 @@ Mỗi thí nghiệm được đóng gói trong một `sklearn.pipeline.Pipeline(
   - `char_wb` n-gram độ dài `3–5` xử lý hiệu quả đặc thù SMS tiếng Việt vốn pha trộn giữa tin nhắn có dấu, không dấu, viết tắt và các biến thể từ khóa lách bộ lọc.
   - `LinearSVC` tạo siêu phẳng phân tách tốt trong không gian thưa chiều cao, đạt đồng thời `F1 (1)` và `Macro F1` cao nhất trên cả CV lẫn Test ở cả hai hướng đánh giá.
 - **Cách hiểu `Decision Score` trên ứng dụng:**
-  - `LinearSVC` xuất giá trị `decision_function()` — là **chỉ báo hình học** (khoảng cách có dấu đến ranh giới phân loại: `≥ 0` thuộc nhóm *Có dấu hiệu đáng ngờ*, `< 0` thuộc nhóm *Chưa phát hiện dấu hiệu đáng ngờ*), **không phải phần trăm xác suất**.
-  - Ứng dụng phân nhóm tham khảo theo khoảng cách tuyệt đối `|score|`: `< 0.30` (*Gần ranh giới phân loại*), `0.30–0.80` (*Cách ranh giới ở mức vừa*), `≥ 0.80` (*Xa ranh giới phân loại*). Các ngưỡng này chỉ mang tính tham khảo từ thực nghiệm trên tập Unseen Test và không bảo đảm tỷ lệ chính xác tương ứng cho tin nhắn mới.
+  - `LinearSVC.decision_function()` trả về **điểm quyết định có dấu**. Dấu của điểm xác định phía phân loại: `≥ 0` thuộc nhóm *Có dấu hiệu đáng ngờ*, `< 0` thuộc nhóm *Chưa phát hiện dấu hiệu đáng ngờ*.
+  - Độ lớn tuyệt đối `|score|` được dùng để chia điểm thành các nhóm tham khảo: `< 0.30` (*Gần ranh giới theo thang điểm mô hình*), `0.30–0.80` (*Cách ranh giới ở mức vừa*), `≥ 0.80` (*Xa ranh giới theo thang điểm mô hình*).
+  - `Decision Score` không phải xác suất và cũng không phải khoảng cách hình học đã chuẩn hóa. Các ngưỡng trên được quan sát từ thực nghiệm Unseen Test, không bảo đảm tỷ lệ chính xác tương ứng cho tin nhắn mới.
 
 ### Bổ sung ở v2: Risk Analyzer & Thử nghiệm `FeatureUnion`
 
@@ -292,7 +293,7 @@ Chạy toàn bộ bộ kiểm thử tự động (**`36/36` tests PASS** — g�
 - **Hạn chế kỹ thuật:**
   - Mô hình có thể gắn nhầm nhãn cảnh báo (**False Positive**) với một số tin nhắn hợp lệ chứa liên kết rút gọn hoặc nhắc lại từ khóa cảnh báo lừa đảo (ví dụ thông báo khuyến cáo của cơ quan chức năng, link tải ứng dụng thương mại điện tử).
   - Mô hình có thể bỏ sót (**False Negative**) các kịch bản lừa đảo mới hoặc tin giả mạo đòi nợ viết theo văn phong hành chính không dấu, hoặc cố tình thay thế ký tự bằng bảng chữ cái khác (như ký tự Hy Lạp).
-  - Nếu người dùng dán văn bản bị ngắt dòng ngay sau tiền tố `https://`, phần giao thức tách rời có thể không gộp chung vào `[URL]`.
+  - **Hạn chế URL vẫn còn ở phiên bản hiện tại:** nếu có khoảng trắng hoặc xuống dòng ngay sau tiền tố `https://` (ví dụ `https:// \nexample.com`), bộ nhận diện có thể chuẩn hóa tên miền thành `[URL]` nhưng để sót phần giao thức `https://` trong văn bản đã xử lý. Trường hợp này chưa được khắc phục trong v2.
   - Kết quả phân loại chỉ mang tính hỗ trợ tham khảo; **chưa phát hiện dấu hiệu đáng ngờ** không đồng nghĩa tin nhắn chắc chắn an toàn.
 - **Cam kết quyền riêng tư & an toàn:**
   - Ứng dụng chạy hoàn toàn cục bộ trên CPU, chỉ bind trên `127.0.0.1`.
